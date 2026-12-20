@@ -5,12 +5,20 @@
 		<!-- the autodetect feature in the online settings and activate manually the available disks.!-->
 		<autodetectHDD>1</autodetectHDD>
 
+		<!-- Files with this extension are opened in the text viewer if A is pressed. !-->
+		<!-- All other files can still be opened via the action menu                  !-->
+		<textExtensions>txt|nfo|cfg|ini|xml</textExtensions>
+
 		<!-- Configure the cdda title format. Available variables: !-->
 		<!-- ${TRACK}           : Track number with leading zero   !-->
 		<!-- ${TRACKARTIST} : Artist of the selected track         !-->
 		<!-- ${DISCARTIST}   : Artist of the whole cd              !-->
 		<!-- ${TITLE}            : Track title                     !-->
 		<trackformat>${TRACK}-${TRACKARTIST}-${TITLE}</trackformat>
+
+		<!-- Configure application which should be run when return to dash is pressed !-->
+		<!-- Leave 'default' to return to the default dash                                !-->
+		<return2dash>default</return2dash>
 	</main>
 
 	<!-- Put in all directories you would like to have as destination folders. Only the e: drive is      !-->
@@ -44,9 +52,10 @@
 		<xboxip>-</xboxip>
 		<netmask>-</netmask>
 		<gateway>-</gateway>
+		<DNS>-</DNS>
 
-		<!-- IP of a freedb mirror !-->
-		<cddbip>195.37.77.155</cddbip>
+		<!-- IP or URL of a freedb mirror !-->
+		<cddbip>freedb.freedb.org</cddbip>
 	</network>
 	<smb>
 		<!-- Use this settings to connect to a windows share. These settings should be similar to XBMC.       !-->
@@ -62,7 +71,17 @@
 
 		<workgroup>WORKGROUP</workgroup>
 		<winsserver>-</winsserver>
-		<url>smb://pups:pups@192.168.1.20/WUTemp/</url>
+		
+		<shares>
+			<share>
+				<name>Example share 1</name>
+				<url>smb://pups:pups@192.168.1.20/WUTemp/</url>
+			</share>
+			<share>
+				<name>Example share 2</name>
+				<url>smb://user2:pwd@192.168.1.20/WUTemp/</url>
+			</share>
+		</shares>
 	</smb>
 	<ftpserver>
 		<!-- This settings configure dvd2xbox ftp server xbfillezilla. !-->
@@ -71,6 +90,14 @@
 		<username>xbox</username>
 		<password>xbox</password>
 		<max_users>2</max_users>
+
+		<!-- Nickname for the auto detection feature !-->
+		<nickname>dvd2xboxNick</nickname>
 	</ftpserver>
+	<gui>
+		<!-- disables the iso ripper in the disc copy dialog !-->
+		<disableisoripper>no</disableisoripper>
+		<disablefilemanager>no</disablefilemanager>
+	</gui>
 </dvd2xbox>
 

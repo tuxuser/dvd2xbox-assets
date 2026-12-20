@@ -1,4 +1,113 @@
-dvd2xbox by WiSo
+DVD2Xbox by WiSo
+
+v0.7.8
+- fixed: SmartXX RGB Led support had some bugs
+- added: some new transition for the RGB Led
+- added: return to dash from main menu can now be configured in dvd2xbox.xml
+- added: auto shutdown feature after ripping. Default is off
+- changed: xbe title from dvd2xbox to DVD2Xbox ;)
+Added: 
+A small windows app which let you easiliy configure your SmartXXRGB.xml file (needs .NET framework).
+It has also the ability to test the transitions and color directly on you box if the network is enabled
+(DVD2Xbox needs to have network, SmartXX RGB Led and xbox autodetection enabled). This is usefull because
+the color shown in the app and on the Led are a little different. Maybe later on one can insert an adjustment
+matrix.
+
+v0.7.7
+- added SmartXX RGB LED support (thanks to www.modcontrol.com for a sample)
+- added possibility to disable the file manager and iso ripping to hdd via dvd2xbox.xml
+- updated: IR remote control layer to newest from XBMC
+- added a new setting to calibrate the screen
+- added soften and flicker filter
+- changed: file manager starts now with the root tree of all available devices
+- fixed: a bug which could crash dvd2xbox during Video DVD copy
+- updated: Samba client library to newest from XBMC
+- skinning: added item setrgbled to set the color of the SmartXX RGB led
+- updated: PM3 skin (thanks to Jezz_X)
+
+Note: Don't forget to update your dvd2xbox.xml file.
+
+
+v0.7.6
+- added: remotecontrol.xml to “control” dvd2xbox from another app: http://wiki.ws0.org/wakka.php?wakka=remotecontrol.
+  A stripped down skin and a python script to call dvd2xbox from XBMC can be found in the dvd2xbox forum: http://forum.ws0.org/index.php?c=4
+- added: support for DHCP (implemented XBMC network layer)
+- added: network mode setting. “dash” to obtain settings from dash, “DHCP” to get it from a DHCP server and “static” to use the settings in dvd2xbox.xml
+- added: support for usb keyboards. Use it to control dvd2xbox and to write with the virtual keyboard (english layout only)
+- changed: the virtual keyboard is only showing the last directory in string now
+- changed: pressing B in the virtual keyboard simulates backspace
+- changed: the unlocker is disabled per default now since it seems to be the cause of crashes on some boxes
+- fixed: two functions former available via the main menu: BLACK to show infos about the inserted XBOX game, BACK to start auto detection of the DVD manually
+- skinning: added the attribute “direction” to the text item. The value “vertical” specifies vertical text
+- skinning: added new item “shortcut” which let you switch to different contexts without using the main menu
+
+v0.7.5
+- beta: added iso ripper to dvd2xbox. Please note that the raw ripping highly depends on the reading
+  capabilities of your DVD drive. Couldn't test it due to missing softmodded box. Any reports are
+  appreciated (http://forum.ws0.org/viewforum.php?f=9)
+- fixed: added a workaround to avoid screen flashing when switching context
+- fixed: limitation of 1024 files and directories in the file manager
+- fixed: remap of d: to the dvd drive when started and no disc is inserted
+- added: quick scan when starting the game manager
+- added: some simple gui sounds
+- changed: reboot from main menu does a soft reset now
+- changed: text scroller has now pixel based movement
+- skinning: added item defaultmenuback for default menu background images
+- skinning: added item activexbeicon to show the game save image of the highlighted game
+- skinning: added variable mbpersecond to display the average transfer rate in MB/s
+- updated PM3 skin (thanks to Jezz_X)
+
+v0.7.4 bugfix
+- fixed: games weren't launched when started via the game manager
+- fixed: DVD size might get incorrect if DVD was inserted before dvd2xbox was started
+- fixed: ftp server file corruption when transfer files from xbox to PC
+- added: simple character based scrolling for text, menu and browser items (not in use yet)
+
+v0.7.3
+Skinners: Please update your skins to use the new option menu in the main menu.
+dvd2xbox is sponsored by www.gamefreax.de.
+- skinning: added new item dvdxbeicon which displays the embedded xbe title image when a XBOX game DVD is loaded
+- added: support for SmartXX V3 and OPX LCD
+- added: MP3/OGG to Samba ripping
+- added: TheSpecialist unlocker code. This should fix the 11MB video issue which some softmods still have (hopefully)
+- added: a shutdown menu to the mainmenu (Reboot,Shutdown,Open/Close Tray, Launch DVD,press Y to activate)
+- added: dns lookup. The freedb IP could now also be a hostname
+- added: check if the SMB destination directory exists. if it exists a number to the directory name is added
+- added: text extensions for the viewer can be choosen in dvd2xbox.xml. Viewer called via the action menu displays all files
+- gui: some change to the file manager inputs to have it a little bit more like XBMCs file manager (Trigger for fast scrolling, black to open the drive menu, white to open the action menu, A to start xbe's and view text files, B to navigate one folder up, Y to highlight files)
+- fixed: Video DVD->SMB and ISO->SMB copy was broken
+- fixed: video replacement during copy GAME -> SMB
+- fixed: fileprogress greater than 100%
+- fixed: emergency key combo (LEFT+RIGHT TRIGGER + Y) sets the skin back to the right default skin
+- fixed: null byte files failed to copy via SMB
+- skinning: dvd2xbox checks for the file startup.xml to ensure a dvd2xbox skin
+- skinning: alignment for text and menu items <align>right</align> (left,right,center)
+- skinning: updated Project Mayhem III skin to the newest version
+
+v0.7.2
+- added: possibility for more than 1 samba share in dvd2xbox.xml ( Feature Request FT543 )
+- added: XBMC autodetection feature. dvd2xbox detects XBMC ftp server and vice versa
+- added: virtual keyboard to SMB copy to change destination directory ( Feature Request FT580 )
+- added: ACL delete/move/skip disabled per default. Can be controlled via the settings menu
+- added: function to replace xbox game videos (bik,sfd,wmv,xmv) by blank files. Disabled per default, can be enabled via the settings menu 	
+  ( Feature Request FT450, blank videos are in the dummyfiles folder )
+- added: implemented DVD/CD detection in another thread
+- added: dialog which warns in copy mode if no disc is inserted or disc is still being detected
+- added: copy retry and read retry functions
+- fixed a bug in the failed copy retry function which could crash dvd2xbox in certain cases
+- fixed a bug in the deletion function which could crash dvd2xbox when there's more than one file or directory selected
+- skinning engine: added vspace tag to menu and browser item to define the vertical pixel distance. If omitted the font height is used ( Feature Request FT543 )
+- skinning engine: added widthpx for the browser and menu items
+- skinning engine: added possibility to show “scrolling arrows” for file manager, disc drive dialog and game manager
+- skinning engine: fixed dialog “no games found” not shown in game browser
+- skinning engine: fixed a bug where the highlighted bar seems to be always behind the text when using fast scrolling
+- updated Project Mayhem III skin to the newest version
+- removed the old dvd2xbox theme because it is not longer supported
+
+Skinners please update your skins otherwise they'll break dvd2xbox.
+Another new skin of Jezz_X called Vista can be found at the usual places and in our forum http://forum.ws0.org/viewforum.php?f=14.
+Many thanks to Jezz_X and fan for all the support they gave me and to www.gamefreax.de my new sponsor.
+
 
 v0.7.1
 - fixed skinning function in game manager: relX,relY now working for menu 2222 ( Bug Report FT440 )
