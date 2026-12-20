@@ -1,7 +1,21 @@
 <dvd2xbox>
-	<!-- Put in all directories you would like to have as destination folders -->
-	<!-- Only the e: drive is enabled per default. To see the f: and g: drive entries launch dvd2xbox -->
-	<!-- press the white button and enable f: and/or g: (make sure that the drives are formatted). -->
+	<main>
+		<!-- This overrides the value in the online settings. If dvd2xbox crashes during boot while  !-->
+		<!-- printing "Checking for available partitions" set this value to 0. Afterwards turn off   !-->
+		<!-- the autodetect feature in the online settings and activate manually the available disks.!-->
+		<autodetectHDD>1</autodetectHDD>
+
+		<!-- Configure the cdda title format. Available variables: !-->
+		<!-- ${TRACK}           : Track number with leading zero   !-->
+		<!-- ${TRACKARTIST} : Artist of the selected track         !-->
+		<!-- ${DISCARTIST}   : Artist of the whole cd              !-->
+		<!-- ${TITLE}            : Track title                     !-->
+		<trackformat>${TRACK}-${TRACKARTIST}-${TITLE}</trackformat>
+	</main>
+
+	<!-- Put in all directories you would like to have as destination folders. Only the e: drive is      !-->
+	<!-- enabled per default (if autodetectHDD is 0). To see the f: and g: drive entries launch dvd2xbox !-->
+	<!-- press the white button and enable f: and/or g: (make sure that the drives are formatted).       !-->
 	<dumpdirs>
 		<dir>e:\</dir>
 		<dir>e:\games\</dir>
@@ -10,28 +24,53 @@
 		<dir>g:\games\</dir>
 		<dir>g:\</dir>
 	</dumpdirs>
-	<network>
 
-		<!-- These settings configure the network interface of your xbox -->
-		<!-- Let it untouched to obtain the values from your dash settings -->
+	<!-- This directories will be searched for installed games for the gamemanager. It only looks for games !-->
+	<!-- directly installed below this directories and no level deeper !-->
+	<!-- f:\games\foo\default.xbe will be found 	!-->
+	<!-- f:\games\foo\ba\default.xbe won't be found !-->
+	<gamedirs>
+		<dir>e:\games</dir>
+		<dir>f:\games</dir>
+		<dir>g:\games</dir>
+		<dir>e:\HDDLoader</dir>
+		<dir>f:\HDDLoader</dir>
+		<dir>g:\HDDLoader</dir>
+	</gamedirs>
+
+	<network>
+		<!-- These settings configure the network interface of your xbox   !-->
+		<!-- Let it untouched to obtain the values from your dash settings !-->
 		<xboxip>-</xboxip>
 		<netmask>-</netmask>
 		<gateway>-</gateway>
-	 	<nameserver>-</nameserver>
-	
-		<!-- IP of a freedb mirror -->
-		<cddbip>195.37.77.133</cddbip>
-	</network>
-      <smb>
-		<!-- Use this settings to connect to a windows share. hostname should be the destination IP. -->
-		<!-- Domain is the WORKGROUP you belong to. Share is the name you give your shared directory. -->
-		<!-- Don't forget that WinXP requires to alter the user privileges on two tabs (access and security). -->
-		<hostname>192.168.1.20</hostname>
-		<username>-</username>
-		<password>-</password>
-		<domain>-</domain>
-		<share>-</share>
-	</smb>
-</dvd2xbox>
 
+		<!-- IP of a freedb mirror !-->
+		<cddbip>195.37.77.155</cddbip>
+	</network>
+	<smb>
+		<!-- Use this settings to connect to a windows share. These settings should be similar to XBMC.       !-->
+		<!-- Don't forget that WinXP requires to alter the user privileges on two tabs (access and security). !-->
+		<!-- workgroup : workgroup which dvd2xbox uses to login to a server.        !-->
+		<!-- winsserver: if you run one you can set the ip here (if you don't know  !-->
+		<!--             what it is, leave it as it is).                            !-->
+		<!-- you can use the following formats: !-->
+		<!-- smb://domain;user:password@ip/share/directory/ !-->
+		<!-- smb://user:password@ip/share/ !-->
+		<!-- if guest/public access is enabled: !-->
+		<!-- smb://ip/ !-->
+
+		<workgroup>WORKGROUP</workgroup>
+		<winsserver>-</winsserver>
+		<url>smb://pups:pups@192.168.1.20/WUTemp/</url>
+	</smb>
+	<ftpserver>
+		<!-- This settings configure dvd2xbox ftp server xbfillezilla. !-->
+		<!-- Username and password should be at least 4 characters.    !-->
+
+		<username>xbox</username>
+		<password>xbox</password>
+		<max_users>2</max_users>
+	</ftpserver>
+</dvd2xbox>
 

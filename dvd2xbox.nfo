@@ -1,10 +1,127 @@
 dvd2xbox by WiSo
 
+v0.7.1
+- fixed skinning function in game manager: relX,relY now working for menu 2222 ( Bug Report FT440 )
+- skin engine: fixed ${fileprogress} and ${allprogress} no filled with the percentage for the actually file copied and the whole disc ( Bug Report FT496 )
+- updated to XBMCs libdvdcss version 1.2.9
+- fixed ACL function RM. Now supports placeholders ? and *. Example: ${DEST}\fo?.x* ( SF#1184873 )
+- file manager: action menu also available via START
+- skin engine: added startup.xml for the startup screen
+- added screenshot functionality (press left thumbstick)
+- skin engine: added widthpx for the text item to specify width in pixel
+- added support for the remote control ( Feature Request FT443 )
+- fixed a bug in the ftp client which causes copy failures when copying dvd2xbox->dvd2xbox ( Bug Report FT488 )
+- added ACL files: The Incredible Hulk:Ultimate Destruction and NBA Inside Drive 2004 (NTSC)
+- added new Project Mayhem 3 skin by Jezz_X as default skin now - Original graphics by Chokemaniac
+
+v0.7.0 
+Second bugfix. No need to update if you're using the existing skins.
+- fixed relX/relY not working in game manager and submenus of the actionmenu.
+- added delay for memory calculation to avoid distorted text.
+- added Jezz version of the Projekt Mayhem III skin (not the default skin yet, enter the settings to activate it).
+
+
+v0.6.9
++ updated to tinyxml 2.3.4 to fix special character issue in skins
++ added possibility to set y position of the virtual keyboard
++ item text of main menu and action menu now changeable (settings menu will follow later)
++ fixed some smaller bugs in the skinning engine 
+
+Since no major bugs of the skinning engine were reported I see it as stable. 
+Visit the skin forum http://forum.ws0.org/viewforum.php?f=14 for examples of the first skins.
+
+
+v0.6.8 the "pimp my app" release
++ simple skinning engine
++ fixed a crash when selecting LCD and "use lcd" is turned off
++ fixed a filemanager memory leak
++ changed CDDB ip and fixed the exception handling 
+
+The skinning engine is still beta and this version should only be used by those who wanna play with the dvd2xbox look and feel. Look at 
+the default skin for examples. I'll try to get a documentation ready soon so please have a look in the wiki for updates. If you encounter 
+problems with a new skin press left+right trigger and Y together in the main menu to activate the default skin.
+I hope to see some new skins in the future. Please post it and bugs in the dvd2xbox forum at http://forum.ws0.org/index.php?c=4.
+
+
+v0.6.7
++ fixed a bug in the fatx renaming function which could crash dvd2xbox with certain long file names
++ speed up directory browsing for directories in the file browser (especially for ISO9660 CDs)
++ buildin ftp server checks now for fatx conform filenames and renames it if needed
++ reduce memory consumption by decreasing the background image size to a power of 2 (512x256)
++ completly rebuild the settings system. added some more settings for the LCDs
++ added a option to disable LCD scrolling
++ some disc copy optimizations
++ fixed a bug where dvd2xbox stated zero bytes vob as "failed"
+
+Known issues:
+- cddb request not working. Stick on a older version if you need it.
+
+v0.6.6
++ fixed the virtual keyboard texture issue
++ added extra cursor scrolling for the virtual keyboard. Press the triggers for character based scrolling and the left
+  thumbstick for fast scrolling.
+
+Sorry for the bunch of bugfixes but less time less tests. Report all bugs to X-S or the dvd2xbox forums.
+
+
+v0.6.5 
++ hopefully fixed the X3 backlight being to dark.
+
+Thanks to SniperKilla and morpheus26441 for reporting the bug and testing. Unfortunately one reports it works the other that
+it doesn't. Please test and form your own opinion.
+
+
+
+v0.6.4
++ added support for X3 LCD
++ LCD: fixed '\' being 'ö' and some other character issues on X3 and SmartXX
++ LCD: fixed text flickering
++ LCD: redesigned some output
++ added a simple screensaver (not configurable yet, active after 2min, use dpad or buttons to deactivate it)
++ main menu now browseable
++ added bitmap display for each item on the main menu ( background and item icons are simple bitmaps which can be easily 
+  replaced, redesign not final yet, more to come)
+
+Note: Installing this release will set all dvd2xbox settings to its defaults.
+Thanks to www.rokey.net for his smooth metal icon set.
+
+
+
+v0.6.3
++ fixed a bug with game not shown in the gamemanager if the titlename is emtpy.
++ fixed a bug which shows "path already exists" when choosing the destination dir and the current game title has no titlename.
++ fixed a bug which shows a blank text box when renaming directories which contain a default.xbe with no titlename.
++ fixed: enabled back button in xbe info screen.
++ added: change led color to reflect ripping status (orange ripping,red error, green done/idle). You can enable/disable it via
+  the settings menu (default is off).
++ removed the entry «patch media check 1/2» from filemanager as ACL processing provides the same function.
++ added xbmc's filezilla ftp server. enable / disable it via the settings menu (default is off).
++ added configure option for naming ripped cdda tracks (see dvd2xbox.xml for more).
+
+Note: Installing this release will set all dvd2xbox settings to its defaults.
+
+
+
+v0.6.2
++ added a hdd auto detection for f: and g:. Set autodetectHDD in the XML File to 0 to disable it.
++ updated to the current libcdio of xbmc.
++ changed the samba config to have it similar to XBMC.
++ fixed copy mode for plain udf discs.
++ fixed a bug in the full ISO/VCD/SVCD -> SMB copy routine.
++ changed the rename function to use the relative path rather than the absolut path.
++ file manager: added support for samba share.
++ file manager: create directory, copy file/dir, delete file/dir and rename file/dir are now fully 
+  working with FTP/UDF/SMB
++ beta: added a simple game manager where all your games are listed. There you can start the games,
+  delete it, delete only the savegame or delete all. Configure the pathes where to search for games
+  in the dvd2xbox.xml. Add there additional directories between the gamedir tag.
+  Remember the gamemanager is still beta. Report all bugs related to it and the rest of the aaplication
+  on xbox-scene.com or via the sourceforge project page.
++ added some startup info texts.
+
 v0.6.1
 + fixed the copy retry function and added support for ISO9660 and Video DVD.
 + added log texts for CDDA ripping.
-
-
 
 
 Not all planned changes found their way in 0.6.0 but anyway, enjoy the new release and as usual report all bugs
